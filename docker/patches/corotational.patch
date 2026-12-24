@@ -1,0 +1,21 @@
+diff --git a/src/solver/constitutive_models.h b/src/solver/constitutive_models.h
+index 880757e..bdbb23b 100644
+--- a/src/solver/constitutive_models.h
++++ b/src/solver/constitutive_models.h
+@@ -89,7 +89,7 @@ namespace crmpm
+ 
+         // Kirchhoff stress.
+         // See A. Stomakhin et al., Energetically Consistent Invertible Elasticity.
+-        particleStressTensor = 2 * mu * (gradientDeformationTensor - u * vt) * gradientDeformationTensor.transpose() + Mat3x3f::Scalar(lambda * J * (J - 1));
++        particleStressTensor = 2 * mu * (gradientDeformationTensor - (u * vt).transpose()) * gradientDeformationTensor.transpose() + Mat3x3f::Scalar(lambda * J * (J - 1));
+     }
+ 
+     CR_FORCE_INLINE CR_CUDA_HOST CR_CUDA_DEVICE void computeStress(
+@@ -108,6 +108,7 @@ namespace crmpm
+             break;
+         case ParticleMaterialType::eCoRotational:
+             computeCoRotationalStress(gradientDeformationTensor, particleMaterialProperties0.x, particleMaterialProperties0.y, stress);
++            break;
+         case ParticleMaterialType::eLinearElastic:
+             computeLinearElasticStress(gradientDeformationTensor, particleMaterialProperties0.x, particleMaterialProperties0.y, stress);
+             break;

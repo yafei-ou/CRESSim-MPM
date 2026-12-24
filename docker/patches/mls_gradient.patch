@@ -1,0 +1,22 @@
+diff --git a/src/solver/mls_mpm_algorithm.h b/src/solver/mls_mpm_algorithm.h
+index 8ef2b83..6cafde7 100644
+--- a/src/solver/mls_mpm_algorithm.h
++++ b/src/solver/mls_mpm_algorithm.h
+@@ -360,7 +360,7 @@ namespace crmpm
+                     particleVelocityCumulation += nodeVel * weight;
+ 
+                     // Update affine momentum
+-                    affineMomentumCumulation += Vec3f(nodeVel * weight).outerProduct(nodeParticleDistance);
++                    affineMomentumCumulation += nodeParticleDistance.outerProduct(nodeVel * weight);
+                 }
+             }
+         }
+@@ -368,7 +368,7 @@ namespace crmpm
+         particleVelocity = particleVelocityCumulation;
+ 
+         // Update APIC affine momentum
+-        particleAffineMomentum = 4 * invCellSize * affineMomentumCumulation;
++        particleAffineMomentum = 4 * invCellSize * invCellSize * affineMomentumCumulation;
+ 
+         // Position integration (symplectic)
+         particlePositionMass += particleVelocity * integrationStepSize;
