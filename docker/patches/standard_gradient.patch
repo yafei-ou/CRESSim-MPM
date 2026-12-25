@@ -1,0 +1,22 @@
+diff --git a/src/solver/standard_mpm_algorithm.h b/src/solver/standard_mpm_algorithm.h
+index 1a1444c..628786c 100644
+--- a/src/solver/standard_mpm_algorithm.h
++++ b/src/solver/standard_mpm_algorithm.h
+@@ -195,7 +195,7 @@ namespace crmpm
+                                          weights(i, 0) * weights(j, 1) * weightGradients(k, 2));
+ 
+                     const Vec3f externalForce = gravity * (weight * mass);
+-                    const Vec3f internalForce = (stress * weightGradient) * (-initialVolume); // Note: the stress is Kirchhoff
++                    const Vec3f internalForce = (stress * weightGradient) * (-initialVolume * invCellSize); // Note: the stress is Kirchhoff
+ 
+                     if constexpr (IsCuda)
+                     {
+@@ -326,7 +326,7 @@ namespace crmpm
+                     Vec3f weightGradient(weightGradients(i, 0) * weights(j, 1) * weights(k, 2),
+                                          weights(i, 0) * weightGradients(j, 1) * weights(k, 2),
+                                          weights(i, 0) * weights(j, 1) * weightGradients(k, 2));
+-                    gradientVelocity += weightGradient.outerProduct(nodeMomentumVelocityMass[nodeIdx]);
++                    gradientVelocity += (weightGradient * invCellSize).outerProduct(nodeMomentumVelocityMass[nodeIdx]);
+                 }
+             }
+         }

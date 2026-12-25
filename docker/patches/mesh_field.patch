@@ -1,0 +1,31 @@
+diff --git a/include/geometry_utils/sdf.h b/include/geometry_utils/sdf.h
+index cc9f092..06e8d18 100644
+--- a/include/geometry_utils/sdf.h
++++ b/include/geometry_utils/sdf.h
+@@ -237,7 +237,7 @@ namespace crmpm
+                 {
+                     for (int dz = 0; dz <= 1; ++dz)
+                     {
+-                        int idx = (dx << 2) | (dy << 1) | dz;
++                        int idx = (dz << 2) | (dy << 1) | dx;
+                         gridValues[idx] = sdfGridData[getGridIndex(sdfDim, sdfDataOffset, baseCoord.x() + dx, baseCoord.y() + dy, baseCoord.z() + dz)].w;
+                     }
+                 }
+@@ -352,7 +352,7 @@ namespace crmpm
+                 {
+                     for (int dz = 0; dz <= 1; ++dz)
+                     {
+-                        int idx = (dx << 2) | (dy << 1) | dz;
++                        int idx = (dz << 2) | (dy << 1) | dx;
+                         gridValues[idx] = sdfGridData[getGridIndex(sdfDim, sdfDataOffset, baseCoord.x() + dx, baseCoord.y() + dy, baseCoord.z() + dz)].w;
+                     }
+                 }
+@@ -602,7 +602,7 @@ namespace crmpm
+                 {
+                     for (int dz = 0; dz <= 1; ++dz)
+                     {
+-                        int idx = (dx << 2) | (dy << 1) | dz;
++                        int idx = (dz << 2) | (dy << 1) | dx;
+                         gridValues[idx] = sdfGridData[getGridIndex(sdfDim, sdfDataOffset, baseCoord.x() + dx, baseCoord.y() + dy, baseCoord.z() + dz)].w;
+                     }
+                 }
